@@ -1,0 +1,222 @@
+{
+    "gameId": "sample-001",
+    "startTime": "2026-02-27T16:00:00",
+    "config": {
+        "startScore": 25000,
+        "redDora": true
+    },
+    "players": [
+        {
+            "id": "player-0",
+            "name": "あなた",
+            "seat": "東"
+        },
+        {
+            "id": "player-1",
+            "name": "AI太郎",
+            "seat": "南"
+        },
+        {
+            "id": "player-2",
+            "name": "AI花子",
+            "seat": "西"
+        },
+        {
+            "id": "player-3",
+            "name": "AI次郎",
+            "seat": "北"
+        }
+    ],
+    "rounds": [
+        {
+            "wind": "東",
+            "number": 1,
+            "honba": 0,
+            "actions": [
+                {
+                    "type": "DEAL",
+                    "playerId": "player-0",
+                    "data": {
+                        "tiles": [
+                            "MAN_1",
+                            "MAN_2",
+                            "MAN_3",
+                            "PIN_4",
+                            "PIN_5",
+                            "PIN_6",
+                            "SOU_7",
+                            "SOU_8",
+                            "SOU_9",
+                            "TON",
+                            "TON",
+                            "HAKU",
+                            "HAKU"
+                        ]
+                    }
+                },
+                {
+                    "type": "DEAL",
+                    "playerId": "player-1",
+                    "data": {
+                        "tiles": [
+                            "MAN_4",
+                            "MAN_5",
+                            "MAN_6",
+                            "PIN_1",
+                            "PIN_2",
+                            "PIN_3",
+                            "SOU_1",
+                            "SOU_2",
+                            "SOU_3",
+                            "NAN",
+                            "NAN",
+                            "HATSU",
+                            "HATSU"
+                        ]
+                    }
+                },
+                {
+                    "type": "DEAL",
+                    "playerId": "player-2",
+                    "data": {
+                        "tiles": [
+                            "MAN_7",
+                            "MAN_8",
+                            "MAN_9",
+                            "PIN_7",
+                            "PIN_8",
+                            "PIN_9",
+                            "SOU_4",
+                            "SOU_5",
+                            "SOU_6",
+                            "SHA",
+                            "SHA",
+                            "CHUN",
+                            "CHUN"
+                        ]
+                    }
+                },
+                {
+                    "type": "DEAL",
+                    "playerId": "player-3",
+                    "data": {
+                        "tiles": [
+                            "MAN_1",
+                            "MAN_4",
+                            "MAN_7",
+                            "PIN_1",
+                            "PIN_4",
+                            "PIN_7",
+                            "SOU_1",
+                            "SOU_4",
+                            "SOU_7",
+                            "PEI",
+                            "PEI",
+                            "HAKU",
+                            "HATSU"
+                        ]
+                    }
+                },
+                {
+                    "type": "DRAW",
+                    "playerId": "player-0",
+                    "data": {
+                        "tile": "HAKU"
+                    }
+                },
+                {
+                    "type": "DISCARD",
+                    "playerId": "player-0",
+                    "data": {
+                        "tile": "SOU_9",
+                        "tsumogiri": false
+                    }
+                },
+                {
+                    "type": "DRAW",
+                    "playerId": "player-1",
+                    "data": {
+                        "tile": "MAN_3"
+                    }
+                },
+                {
+                    "type": "DISCARD",
+                    "playerId": "player-1",
+                    "data": {
+                        "tile": "MAN_3",
+                        "tsumogiri": true
+                    }
+                },
+                {
+                    "type": "DRAW",
+                    "playerId": "player-2",
+                    "data": {
+                        "tile": "PIN_5"
+                    }
+                },
+                {
+                    "type": "DISCARD",
+                    "playerId": "player-2",
+                    "data": {
+                        "tile": "PIN_5",
+                        "tsumogiri": true
+                    }
+                },
+                {
+                    "type": "DRAW",
+                    "playerId": "player-3",
+                    "data": {
+                        "tile": "CHUN"
+                    }
+                },
+                {
+                    "type": "DISCARD",
+                    "playerId": "player-3",
+                    "data": {
+                        "tile": "CHUN",
+                        "tsumogiri": true
+                    }
+                },
+                {
+                    "type": "DRAW",
+                    "playerId": "player-0",
+                    "data": {
+                        "tile": "TON"
+                    }
+                },
+                {
+                    "type": "DISCARD",
+                    "playerId": "player-0",
+                    "data": {
+                        "tile": "SOU_8",
+                        "tsumogiri": false
+                    }
+                },
+                {
+                    "type": "DRAW",
+                    "playerId": "player-1",
+                    "data": {
+                        "tile": "SOU_5"
+                    }
+                },
+                {
+                    "type": "DISCARD",
+                    "playerId": "player-1",
+                    "data": {
+                        "tile": "SOU_5",
+                        "tsumogiri": true
+                    }
+                }
+            ],
+            "result": {
+                "type": "TSUMO",
+                "winnerId": "player-0",
+                "yaku": [
+                    "白",
+                    "東"
+                ],
+                "score": 3900
+            }
+        }
+    ]
+}

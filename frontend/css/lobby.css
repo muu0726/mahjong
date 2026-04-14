@@ -1,0 +1,293 @@
+/* ═══════════════════════════════════════════════
+   ロビー画面スタイル
+   ═══════════════════════════════════════════════ */
+
+.lobby-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: var(--gap-xl) var(--gap-lg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── ヘッダー ── */
+.lobby-header {
+    text-align: center;
+    margin-bottom: var(--gap-xl);
+}
+
+.lobby-title {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.03em;
+    margin-bottom: var(--gap-xs);
+    display: flex;
+    align-items: center;
+}
+
+.lobby-subtitle {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+/* ── プレイヤープロファイルカード ── */
+.player-profile-card {
+    display: flex;
+    gap: var(--gap-lg);
+    align-items: center;
+    background: var(--bg-card);
+    padding: 12px 24px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--glass-shadow);
+    transition: box-shadow var(--transition-fast);
+}
+
+.player-profile-card:hover {
+    box-shadow: var(--hover-shadow);
+}
+
+.profile-info-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+/* ランクバッジ（階級） */
+.rank-badge {
+    padding: 4px 14px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.05em;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* ランク別バッジカラー */
+.rank-beginner {
+    background: linear-gradient(135deg, #4ade80, #16a34a);
+    /* 初心: 緑系 */
+    border: 1px solid #14532d;
+}
+
+.rank-adept {
+    background: linear-gradient(135deg, #60a5fa, #2563eb);
+    /* 雀士: 青系 */
+    border: 1px solid #1e3a8a;
+}
+
+.rank-expert {
+    background: linear-gradient(135deg, #f87171, #dc2626);
+    /* 雀傑: 赤系 */
+    border: 1px solid #7f1d1d;
+}
+
+.rank-master {
+    background: linear-gradient(135deg, #fbbf24, #d97706);
+    /* 雀豪: 金系 */
+    border: 1px solid #78350f;
+}
+
+.profile-stats {
+    font-family: var(--font-base);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.profile-coins-badge {
+    font-family: var(--font-mono);
+    font-weight: 800;
+    font-size: 1.05rem;
+    background: var(--bg-secondary);
+    padding: 8px 16px;
+    border-radius: 20px;
+    color: var(--accent-gold);
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* ── アクションカード ── */
+.lobby-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gap-lg);
+    margin-bottom: var(--gap-xl);
+}
+
+.action-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--gap-lg);
+    text-align: center;
+    transition: all var(--transition-base);
+    cursor: pointer;
+    box-shadow: var(--glass-shadow);
+}
+
+.action-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-4px);
+    box-shadow: var(--hover-shadow);
+}
+
+.action-card-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: var(--gap-md);
+    color: var(--accent-primary);
+}
+
+.action-card-icon svg {
+    width: 48px;
+    height: 48px;
+    stroke-width: 1.5;
+}
+
+.action-card-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: var(--gap-xs);
+}
+
+.action-card-desc {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* ── ルーム一覧 ── */
+.room-list-section {
+    flex: 1;
+}
+
+.section-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: var(--gap-md);
+    display: flex;
+    align-items: center;
+    gap: var(--gap-sm);
+}
+
+.room-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    padding: var(--gap-md) var(--gap-lg);
+    margin-bottom: var(--gap-sm);
+    transition: all var(--transition-fast);
+    box-shadow: var(--glass-shadow);
+}
+
+.room-item:hover {
+    border-color: var(--border-hover);
+    background: var(--bg-primary);
+}
+
+.room-info {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-md);
+}
+
+.room-id {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--accent-primary);
+}
+
+.room-players {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* ── モーダル ── */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    backdrop-filter: blur(4px);
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--gap-xl);
+    width: 100%;
+    max-width: 420px;
+    animation: modalIn 0.3s ease;
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.modal-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: var(--gap-lg);
+}
+
+.modal-field {
+    margin-bottom: var(--gap-md);
+}
+
+.modal-field label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--gap-xs);
+    font-weight: 500;
+}
+
+.modal-actions {
+    display: flex;
+    gap: var(--gap-md);
+    margin-top: var(--gap-lg);
+}
+
+.modal-actions .btn {
+    flex: 1;
+}
+
+/* ── レスポンシブ ── */
+@media (max-width: 640px) {
+    .lobby-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .lobby-title {
+        font-size: 2rem;
+    }
+}

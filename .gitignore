@@ -1,0 +1,9 @@
+node_modules/
+backend/target/
+*.class
+*.jar
+.DS_Store
+
+# Large binaries
+backend/jdk-17.0.10+7/
+backend/maven.zip

@@ -1,0 +1,227 @@
+/* ═══════════════════════════════════════
+   役一覧ページ専用スタイル
+   ═══════════════════════════════════════ */
+
+.yaku-header {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: linear-gradient(135deg, var(--bg-primary) 0%, #1a1a3e 100%);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.yaku-header h1 {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.3rem;
+}
+
+.yaku-header p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ── フィルターボタン ── */
+.yaku-filter {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.filter-btn {
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 200ms ease;
+}
+
+.filter-btn:hover {
+    border-color: var(--accent-primary);
+    color: var(--text-primary);
+}
+
+.filter-btn.active {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    color: #fff;
+    border-color: transparent;
+}
+
+/* ── 検索 ── */
+.yaku-search {
+    width: 100%;
+    max-width: 400px;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+}
+
+.yaku-search::placeholder {
+    color: var(--text-muted);
+}
+
+.yaku-search:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+/* ── カードグリッド ── */
+.yaku-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.2rem;
+    padding: 1.5rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* ── 個別カード ── */
+.yaku-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.2rem;
+    transition: transform 200ms, box-shadow 200ms;
+}
+
+.yaku-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.yaku-card.yakuman {
+    border-color: #fbbf24;
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, rgba(251, 191, 36, 0.08) 100%);
+}
+
+.yaku-card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+}
+
+.yaku-han {
+    display: inline-block;
+    padding: 0.15rem 0.6rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: var(--accent-primary);
+    color: #fff;
+}
+
+.han-yakuman {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: #1a1a2e;
+}
+
+.yaku-badge {
+    font-size: 0.7rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.badge-menzen {
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.badge-kuiok {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.badge-kuidown {
+    background: rgba(251, 191, 36, 0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.3);
+}
+
+.yaku-card h2 {
+    font-size: 1.15rem;
+    color: var(--text-primary);
+    margin-bottom: 0.4rem;
+}
+
+.yaku-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* ── 牌サンプル ── */
+.yaku-example {
+    margin-top: 0.8rem;
+    padding: 0.6rem;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.yaku-tiles {
+    display: flex;
+    gap: 2px;
+    align-items: flex-end;
+}
+
+.yaku-tiles .tile {
+    width: 32px;
+    height: 44px;
+    font-size: 0.65rem;
+}
+
+.yaku-tiles .tile .tile-number {
+    font-size: 1rem;
+}
+
+.yaku-tiles .tile .tile-suit {
+    font-size: 0.4rem;
+}
+
+.yaku-tiles .tile .tile-char {
+    font-size: 1.2rem;
+}
+
+.yaku-tiles .tile .tile-pin-dot {
+    width: 5px !important;
+    height: 5px !important;
+}
+
+.yaku-tiles .tile .tile-sou-stick {
+    width: 3px;
+    height: 8px;
+}
+
+/* ── ナビ ── */
+.yaku-nav {
+    text-align: center;
+    padding: 2rem;
+}
+
+/* ── レスポンシブ ── */
+@media (max-width: 768px) {
+    .yaku-grid {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+    }
+
+    .yaku-header h1 {
+        font-size: 1.8rem;
+    }
+}

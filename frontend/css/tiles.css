@@ -1,0 +1,227 @@
+/* ═══════════════════════════════════════════════
+   牌のスタイル定義 (OS標準の絵文字を利用した描画)
+   ═══════════════════════════════════════════════ */
+
+/* ── 牌 共通 ── */
+.tile {
+    width: 42px;
+    height: 58px;
+    border-radius: 5px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    user-select: none;
+    flex-shrink: 0;
+    transition: transform 150ms ease, box-shadow 150ms ease;
+    line-height: 1;
+}
+
+/* ── Unicode絵文字コンテナ ── */
+.tile-emoji {
+    font-family: "Segoe UI Historic", "Apple Symbols", "Noto Sans Mahjong", sans-serif;
+    font-size: 46px;
+    /* 牌の表面にちょうど収まるサイズ */
+    color: #1a1a1a;
+}
+
+/* ═══ 表向き（独自の立体的背景） ═══ */
+.tile-face {
+    background: linear-gradient(170deg,
+            #fefefe 0%,
+            #f7f5f0 20%,
+            #f0ece4 50%,
+            #e8e2d6 80%,
+            #ddd6c8 100%);
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.9),
+        inset 2px 0 0 rgba(255, 255, 255, 0.5),
+        inset 0 -3px 0 #c4b99a,
+        inset -2px 0 0 #d4c9ad,
+        0 3px 6px rgba(0, 0, 0, 0.35),
+        0 1px 2px rgba(0, 0, 0, 0.2);
+    border: 1px solid #c9bea4;
+    animation: sortSlide 0.15s ease-out;
+}
+
+/* 手牌内の牌は常にホバーできるようにする（自他共通のホバーアクション）
+   ※ただし、他家は裏向きで実装されているため実質自家のみ適用される */
+#hand-0 .tile-face {
+    cursor: pointer;
+}
+
+#hand-0 .tile-face:hover {
+    transform: translateY(-10px);
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.9),
+        inset 2px 0 0 rgba(255, 255, 255, 0.5),
+        inset 0 -3px 0 #c4b99a,
+        inset -2px 0 0 #d4c9ad,
+        0 12px 24px rgba(0, 0, 0, 0.4),
+        0 4px 8px rgba(0, 0, 0, 0.25);
+    z-index: 10;
+}
+
+.interactive-hand .tile-face.selected {
+    transform: translateY(-14px);
+    box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.9),
+        inset 2px 0 0 rgba(255, 255, 255, 0.5),
+        inset 0 -3px 0 #c4b99a,
+        inset -2px 0 0 #d4c9ad,
+        0 14px 28px rgba(59, 130, 246, 0.35),
+        0 0 0 2px rgba(59, 130, 246, 0.6);
+}
+
+/* ツモ牌の分離配置 (14枚目の牌にスペースを空ける) */
+.tsumo-tile {
+    margin-left: 12px !important;
+}
+
+/* 打牌不可の牌 (リーチ後やポン/カン後の制限) */
+.tile-disabled {
+    opacity: 0.35;
+    pointer-events: none;
+    filter: brightness(0.6);
+}
+
+/* 赤ドラ用 CSS Filter Tint */
+.tile-red-filter {
+    /* 白や黒を保ちつつ、シンボル部分だけを赤くする。絵文字にも適用可能 */
+    filter: invert(15%) sepia(100%) saturate(6000%) hue-rotate(345deg) brightness(110%);
+}
+
+/* ═══ 裏向き（深い青/緑の格子柄風） ═══ */
+.tile-back {
+    background:
+        repeating-linear-gradient(45deg,
+            #1a4a8a 0px,
+            #1a4a8a 2px,
+            #1e5296 2px,
+            #1e5296 6px);
+    box-shadow:
+        inset 0 2px 0 rgba(100, 160, 255, 0.2),
+        inset 0 -3px 0 #0e2d5a,
+        inset -2px 0 0 #12366b,
+        0 3px 6px rgba(0, 0, 0, 0.35),
+        0 1px 2px rgba(0, 0, 0, 0.2);
+    border: 2px solid #2a5fa8;
+    color: transparent;
+    /* Text hidden */
+}
+
+/* ═══ 横向き（リーチ宣言牌など） ═══ */
+.tile-sideways {
+    transform: rotate(90deg);
+    transform-origin: center;
+    margin: 0 10px;
+    /* 横向きにした際のスペース調整 */
+}
+
+/* ═══ 黒牌スキン ═══ */
+/* 絵文字を白黒反転させて黒牌にするトリック */
+.tile-skin-black {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+.tile-skin-black.tile-red-filter {
+    /* 黒牌の赤ドラは特殊なフィルター合成 */
+    filter: invert(1) hue-rotate(180deg) sepia(100%) saturate(6000%) hue-rotate(165deg);
+}
+
+/* ═══ アニメーション定義 ═══ */
+@keyframes sortSlide {
+    from { transform: translateY(-8px); opacity: 0.5; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes discardDrop {
+    0% {
+        transform: scale(1.5) translateY(-20px);
+        opacity: 0;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+        box-shadow:
+            inset 0 2px 0 rgba(255, 255, 255, 0.9),
+            inset 2px 0 0 rgba(255, 255, 255, 0.5),
+            inset 0 -3px 0 #c4b99a,
+            inset -2px 0 0 #d4c9ad,
+            0 3px 6px rgba(0, 0, 0, 0.35),
+            0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+}
+
+.tile-discard {
+    animation: discardDrop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* ═══ 牌の柄に応じた文字色（視認性・リアル化） ═══ */
+.tile-man {
+    color: #1a1a1a;
+}
+
+.tile-man[data-red="true"] {
+    color: #cc2222;
+}
+
+.tile-pin {
+    color: #225588;
+}
+
+/* ═══ 同一牌のハイライト（Hover時） ═══ */
+.highlight-same {
+    /* 同じ種類の牌を白く光らせる */
+    filter: brightness(1.3) contrast(1.1) drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+    border-color: #fff;
+    transform: scale(1.05);
+    /* 少しだけ拡大 */
+    z-index: 5;
+    transition: all 0.2s ease;
+}
+
+.highlight-dim {
+    /* それ以外の牌を少し暗くする */
+    filter: brightness(0.7) grayscale(0.2);
+    transition: all 0.2s ease;
+}
+
+.tile-pin[data-red="true"] {
+    color: #cc2222;
+}
+
+.tile-sou {
+    color: #1e6633;
+}
+
+.tile-sou[data-red="true"] {
+    color: #cc2222;
+}
+
+.tile-ji {
+    color: #1a1a1a;
+}
+
+.tile-ji[data-kind="CHUN"] {
+    color: transparent;
+    text-shadow: 0 0 0 #cc2222;
+    font-family: inherit;
+    /* 絵文字フォントの強制カラー化回避ハック */
+}
+
+.tile-ji[data-kind="HATSU"] {
+    color: #1e6633;
+}
+
+/* ═══ 河（捨て場）のレイアウト（1段6枚・3段想定） ═══ */
+.discard-area {
+    display: grid;
+    grid-template-columns: repeat(6, 42px);
+    gap: 0;
+    max-width: calc(42px * 6);
+    justify-content: center;
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>STOMP Test</title>
+    <!-- Use CDN for SockJS and Stomp -->
+    <script src="https://cdn.jsdelivr.net/npm/sockjs-client@1/dist/sockjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+</head>
+<body>
+    <h1>STOMP Connection Tester</h1>
+    <div id="output" style="white-space: pre-wrap; font-family: monospace; border: 1px solid #ccc; padding: 10px; height: 400px; overflow-y: auto;"></div>
+    
+    <script>
+        const output = document.getElementById('output');
+        const log = (msg) => {
+            console.log(msg);
+            output.innerHTML += msg + '<br>';
+        };
+
+        const stompClient = new StompJs.Client({
+            brokerURL: 'ws://localhost:8080/ws/websocket',
+            connectHeaders: {
+                playerId: 'test-player-123'
+            },
+            debug: function (str) {
+                log('DEBUG: ' + str);
+            },
+            reconnectDelay: 5000,
+            heartbeatIncoming: 4000,
+            heartbeatOutgoing: 4000,
+        });
+
+        stompClient.onConnect = function (frame) {
+            log('Connected: ' + frame);
+            
+            // Subscribe to the public room updates
+            stompClient.subscribe('/user/queue/room', function (message) {
+                log('Received /user/queue/room msg: ' + message.body);
+            });
+
+            // Try creating a room
+            setTimeout(() => {
+                log('Sending /app/room/create...');
+                stompClient.publish({
+                    destination: '/app/room/create',
+                    body: JSON.stringify({
+                        playerId: 'test-player-123',
+                        playerName: 'Tester',
+                        aiAutoFill: true,
+                        allowSpectators: false
+                    })
+                });
+            }, 1000);
+        };
+
+        stompClient.onStompError = function (frame) {
+            log('Broker reported error: ' + frame.headers['message']);
+            log('Additional details: ' + frame.body);
+        };
+
+        log('Activating client...');
+        stompClient.activate();
+    </script>
+</body>
+</html>

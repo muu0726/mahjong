@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>牌譜再生・AI解析 - 麻雀オンライン</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/tiles.css">
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <style>
+        .replay-control-panel {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--bg-card);
+            padding: 16px 32px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            z-index: 100;
+        }
+
+        .control-btn {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .control-btn:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .ai-critique-panel {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            width: 300px;
+            background: var(--bg-card);
+            border: 2px solid var(--accent-gold);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+            z-index: 100;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="game-container" id="game-container">
+        <!-- 上部情報バー -->
+        <header class="game-header">
+            <div class="round-info">
+                <span class="round-label">東1局 (牌譜)</span>
+            </div>
+            <div class="wall-count">
+                残り: <span>70</span>
+            </div>
+            <div class="menu-button" style="display: flex; gap: 8px;">
+                <button id="btn-share-x" class="btn btn-primary" style="padding: 4px 8px; font-size: 0.8rem; background-color: #000; color: #fff; border: 1px solid #333;">𝕏 でシェア</button>
+                <a href="index.html" class="btn btn-ghost" style="padding: 4px 8px; font-size: 0.8rem;">終了</a>
+            </div>
+        </header>
+
+        <!-- 卓エリア -->
+        <main class="table-area" style="opacity: 0.8;">
+            <div class="table-center"
+                style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center;">
+                <h2>牌譜を選択してください</h2>
+                <input type="file" id="replay-file" accept=".json" style="margin-top:20px;">
+                <p style="margin-top:20px; font-size:0.9rem; color:var(--text-secondary);">※ 現在モック動作です</p>
+                <button class="btn btn-primary" id="btn-start-mock" style="margin-top:20px;">デモ牌譜を再生</button>
+            </div>
+
+            <div id="demo-board" style="display:none; width:100%; height:100%;">
+                <div class="player-area player-area-self" style="bottom: 80px;">
+                    <div class="hand-container" id="hand-0"></div>
+                </div>
+            </div>
+        </main>
+
+        <div class="ai-critique-panel" id="ai-panel">
+            <h3 style="color:var(--accent-gold); margin-bottom:10px;">🤖 AI解析: ターン4</h3>
+            <p><strong>あなたの打牌:</strong> <span class="tile-char">🀆</span> 白</p>
+            <hr style="margin:10px 0; border:none; border-top:1px solid var(--border-color);">
+            <p><strong>AIの推奨打牌:</strong> <span class="tile-char">🀆</span> 白</p>
+            <div
+                style="margin-top:10px; padding:10px; background:rgba(34,197,94,0.1); border-left:4px solid #22c55e; border-radius:4px;">
+                <strong style="color:#22c55e;">Excellent!</strong><br>
+                孤立した字牌の処理として最適な選択です。
+            </div>
+        </div>
+
+        <div class="replay-control-panel" id="controls" style="display:none;">
+            <button class="control-btn" title="最初に戻る">⏮</button>
+            <button class="control-btn" title="1手戻る">◀</button>
+            <button class="control-btn" id="btn-play-pause" title="再生/一時停止">▶</button>
+            <button class="control-btn" id="btn-next" title="1手進む">▶</button>
+            <button class="control-btn" title="最後に進む">⏭</button>
+            <div style="width: 20px;"></div>
+            <button class="btn btn-ghost" id="btn-toggle-ai" style="padding: 8px 16px; border-radius: 20px;">🤖 AI解析 O
+                N</button>
+        </div>
+    </div>
+
+    <script src="js/game/TileRenderer.js"></script>
+    <script>
+        document.getElementById('btn-start-mock').addEventListener('click', () => {
+            document.querySelector('.table-center').style.display = 'none';
+            document.getElementById('demo-board').style.display = 'block';
+            document.getElementById('controls').style.display = 'flex';
+
+            // モック手牌の描画
+            const hand = document.getElementById('hand-0');
+            hand.innerHTML = '';
+            const tiles = ['MAN_2', 'MAN_3', 'MAN_4', 'PIN_5', 'PIN_6', 'PIN_7', 'SOU_2', 'SOU_3', 'SOU_8', 'SOU_8', 'HAKU', 'HAKU', 'TON'];
+            tiles.forEach(t => {
+                hand.appendChild(TileRenderer.createFaceTile(t));
+            });
+            hand.appendChild(TileRenderer.createFaceTile('HAKU', { isTsumo: true }));
+        });
+
+        let aiVisible = false;
+        document.getElementById('btn-toggle-ai').addEventListener('click', (e) => {
+            aiVisible = !aiVisible;
+            document.getElementById('ai-panel').style.display = aiVisible ? 'block' : 'none';
+            e.target.textContent = aiVisible ? '🤖 AI解析 OFF' : '🤖 AI解析 O N';
+            e.target.style.background = aiVisible ? 'var(--primary-color)' : 'transparent';
+        });
+
+        document.getElementById('btn-next').addEventListener('click', () => {
+            if (aiVisible) {
+                // アニメーション効果等
+                const panel = document.getElementById('ai-panel');
+                panel.style.transform = 'scale(1.05)';
+                setTimeout(() => panel.style.transform = 'scale(1)', 200);
+            }
+        });
+
+        const btnShareX = document.getElementById('btn-share-x');
+        if (btnShareX) {
+            btnShareX.addEventListener('click', () => {
+                const text = encodeURIComponent('麻雀オンラインで牌譜を再生！ #麻雀オンライン');
+                // 実際はサーバー上のURLになりますが、ここでは現在のURLを使用
+                const url = encodeURIComponent(window.location.href);
+                window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank', 'width=550,height=420');
+            });
+        }
+    </script>
+</body>
+
+</html>

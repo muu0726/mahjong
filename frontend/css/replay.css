@@ -1,0 +1,77 @@
+/* ═══════════════════════════════════════════════
+   牌譜再生画面スタイル
+   ═══════════════════════════════════════════════ */
+
+.replay-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: var(--gap-lg);
+    min-height: 100vh;
+}
+
+.replay-header {
+    text-align: center;
+    margin-bottom: var(--gap-xl);
+}
+
+.replay-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+    margin-bottom: var(--gap-sm);
+}
+
+/* ── コントロールバー ── */
+.replay-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gap-md);
+    padding: var(--gap-md);
+    background: var(--bg-card);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--gap-lg);
+    border: 1px solid var(--border-color);
+}
+
+.replay-progress {
+    flex: 1;
+    height: 6px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    position: relative;
+}
+
+.replay-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    border-radius: var(--radius-full);
+    transition: width 0.2s ease;
+}
+
+.replay-step-label {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    min-width: 80px;
+    text-align: center;
+}
+
+/* ── ファイル読み込みエリア ── */
+.replay-upload {
+    text-align: center;
+    padding: var(--gap-xl);
+    border: 2px dashed var(--border-color);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--gap-lg);
+    transition: border-color var(--transition-fast);
+}
+
+.replay-upload:hover {
+    border-color: var(--accent-primary);
+}
+
+.replay-upload input[type="file"] {
+    display: none;
+}

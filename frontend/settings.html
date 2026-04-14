@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>麻雀オンライン — 設定 (三麻・四麻)</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <style>
+        .settings-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .settings-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .settings-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .settings-section h2 {
+            margin-bottom: 20px;
+            color: var(--accent-gold);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .setting-group {
+            margin-bottom: 24px;
+        }
+
+        .setting-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .setting-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--text-color);
+        }
+
+        .radio-options {
+            display: flex;
+            gap: 16px;
+        }
+
+        .radio-option {
+            flex: 1;
+            position: relative;
+        }
+
+        .radio-option input[type="radio"] {
+            display: none;
+        }
+
+        .radio-label {
+            display: block;
+            padding: 16px;
+            background: var(--bg-input);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: bold;
+        }
+
+        .radio-option input[type="radio"]:checked+.radio-label {
+            border-color: var(--primary-color);
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary-color);
+        }
+
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-input);
+            padding: 12px 16px;
+            border-radius: 8px;
+        }
+
+        .toggle-switch-label {
+            font-weight: bold;
+        }
+
+        /* 簡易トグルUI */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #475569;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--primary-color);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(26px);
+        }
+
+        .btn-save {
+            width: 100%;
+            padding: 16px;
+            font-size: 1.1rem;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="settings-container">
+        <header class="settings-header">
+            <h1>⚙️ 設定・ルール選択</h1>
+            <p style="color:var(--text-secondary);">ここでの一部設定は、作成するルームやAI対戦のデフォルトになります。</p>
+        </header>
+
+        <section class="settings-section">
+            <h2>対局モード (三麻・四麻)</h2>
+            <div class="setting-group">
+                <span class="setting-label">デフォルトの参加人数</span>
+                <div class="radio-options">
+                    <div class="radio-option">
+                        <input type="radio" id="mode-4" name="player-count" value="4" checked>
+                        <label for="mode-4" class="radio-label">
+                            🀄 四人打ち<br>
+                            <span style="font-size:0.8rem; font-weight:normal; opacity:0.8;">全ての牌を使用</span>
+                        </label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="mode-3" name="player-count" value="3">
+                        <label for="mode-3" class="radio-label">
+                            🀄 三人打ち<br>
+                            <span style="font-size:0.8rem; font-weight:normal; opacity:0.8;">二〜八萬抜き</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="settings-section">
+            <h2>詳細ルール設定</h2>
+
+            <div class="setting-group">
+                <div class="toggle-switch">
+                    <span class="toggle-switch-label">赤ドラあり（各色5に1枚ずつ）</span>
+                    <label class="switch">
+                        <input type="checkbox" id="rule-red-dora" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <div class="toggle-switch">
+                    <span class="toggle-switch-label">喰いタンあり</span>
+                    <label class="switch">
+                        <input type="checkbox" id="rule-kuitan" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <div class="toggle-switch">
+                    <span class="toggle-switch-label">後付け（完全先付け無効）あり</span>
+                    <label class="switch">
+                        <input type="checkbox" id="rule-atozuke" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        </section>
+
+        <button class="btn btn-primary btn-save" id="btn-save">設定を保存する</button>
+
+        <div style="margin-top: 20px; text-align: center;">
+            <a href="index.html" class="btn btn-ghost">🏠 ロビーに戻る</a>
+        </div>
+    </div>
+
+    <script>
+        // 設定の保存処理 (LocalStorage等を使用)
+        document.getElementById('btn-save').addEventListener('click', () => {
+            const isSanma = document.getElementById('mode-3').checked;
+            const hasRedDora = document.getElementById('rule-red-dora').checked;
+            const hasKuitan = document.getElementById('rule-kuitan').checked;
+
+            const settings = {
+                playerCount: isSanma ? 3 : 4,
+                redDora: hasRedDora,
+                kuiTan: hasKuitan
+            };
+
+            localStorage.setItem('mahjong_settings', JSON.stringify(settings));
+
+            alert('設定を保存しました！');
+            window.location.href = 'index.html';
+        });
+
+        // ページ読み込み時に設定を復元
+        window.addEventListener('load', () => {
+            const saved = localStorage.getItem('mahjong_settings');
+            if (saved) {
+                try {
+                    const settings = JSON.parse(saved);
+                    if (settings.playerCount === 3) {
+                        document.getElementById('mode-3').checked = true;
+                    }
+                    document.getElementById('rule-red-dora').checked = settings.redDora !== false;
+                    document.getElementById('rule-kuitan').checked = settings.kuiTan !== false;
+                } catch (e) { }
+            }
+        });
+    </script>
+</body>
+
+</html>

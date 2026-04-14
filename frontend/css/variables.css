@@ -1,0 +1,93 @@
+/* ═══════════════════════════════════════════════
+   CSS変数 (テーマ・カスタマイズ用) — リアル雀卓テーマ
+   ═══════════════════════════════════════════════ */
+:root {
+    /* ── カラーパレット（雀卓風） ── */
+    --bg-primary: #0a0e17;
+    --bg-secondary: #111827;
+    --bg-card: #1e293b;
+    --bg-table: #1a5c3a;
+    --bg-table-felt: radial-gradient(ellipse at center, #1a7a4c 0%, #14633a 35%, #0e4e2d 65%, #0a3a21 100%);
+    --bg-glass: rgba(15, 23, 42, 0.92);
+
+    /* 木枠のカラー */
+    --wood-frame: linear-gradient(135deg, #8B6914 0%, #6B4F0A 30%, #543D08 60%, #8B6914 100%);
+    --wood-border: #4a3508;
+    --wood-highlight: rgba(200, 170, 80, 0.25);
+
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+
+    --accent-primary: #3b82f6;
+    --accent-secondary: #8b5cf6;
+    --accent-success: #10b981;
+    --accent-warning: #f59e0b;
+    --accent-danger: #ef4444;
+    --accent-gold: #fbbf24;
+
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-glow: rgba(59, 130, 246, 0.3);
+
+    /* ── 牌のスタイル ── */
+    --tile-bg: linear-gradient(180deg, #fefefe 0%, #f0ece4 50%, #e0d8c4 100%);
+    --tile-face: #1a1a2e;
+    --tile-back: linear-gradient(135deg, #1e5296, #1a4a8a);
+    --tile-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    --tile-width: 38px;
+    --tile-height: 52px;
+    --tile-border-radius: 4px;
+
+    /* ── フォント ── */
+    --font-main: 'Inter', 'Noto Sans JP', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+
+    /* ── スペーシング ── */
+    --gap-xs: 4px;
+    --gap-sm: 8px;
+    --gap-md: 16px;
+    --gap-lg: 24px;
+    --gap-xl: 40px;
+
+    /* ── 角丸 ── */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-full: 9999px;
+
+    /* ── アニメーション ── */
+    --transition-fast: 150ms ease;
+    --transition-base: 250ms ease;
+    --transition-slow: 400ms ease;
+}
+
+/* ── テーマバリエーション ── */
+[data-theme="green"] {
+    --bg-table: #1a5c3a;
+    --bg-table-felt: radial-gradient(ellipse at center, #1a7a4c 0%, #14633a 35%, #0e4e2d 65%, #0a3a21 100%);
+}
+
+[data-theme="blue"] {
+    --bg-table: #1a3a5c;
+    --bg-table-felt: radial-gradient(ellipse at center, #1a5a7a 0%, #143a55 35%, #0e2a45 65%, #0a1e35 100%);
+}
+
+[data-theme="red"] {
+    --bg-table: #5c1a1a;
+    --bg-table-felt: radial-gradient(ellipse at center, #7a2a2a 0%, #551a1a 35%, #401414 65%, #300e0e 100%);
+}
+
+/* ── ライトテーマ ── */
+[data-theme="light"] {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #f1f5f9;
+    --bg-card: #ffffff;
+    --glass-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    --hover-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #94a3b8;
+    --border-color: #e2e8f0;
+    --border-hover: #cbd5e1;
+    --accent-gold: #b45309;
+}

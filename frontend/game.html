@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="icon-192.svg">
+    <title>麻雀オンライン — 対局中</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/tiles.css">
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/mobile.css">
+</head>
+
+<body>
+    <div class="game-container" id="game-container">
+        <!-- 上部情報バー -->
+        <header class="game-header">
+            <div class="round-info">
+                <span class="round-label" id="round-label">東1局</span>
+                <span class="honba-label" id="honba-label">0本場</span>
+                <span class="riichi-sticks" id="riichi-sticks">供託: 0</span>
+            </div>
+            <div class="dora-header-display">
+                <span class="dora-label">ドラ表示</span>
+                <div id="dora-tiles" class="dora-tiles-row"></div>
+            </div>
+            <div class="wall-count">
+                残り: <span id="wall-remaining">70</span>
+            </div>
+            <div class="menu-button" style="display: flex; gap: 8px;">
+                <button id="btn-toggle-mute" class="btn btn-ghost" style="padding: 4px 8px; font-size: 1.0rem;"
+                    title="ミュート切替">🔊</button>
+                <button id="btn-show-yaku" class="btn btn-ghost"
+                    style="padding: 4px 8px; font-size: 0.8rem;">役一覧</button>
+                <a href="index.html" class="btn btn-ghost" style="padding: 4px 8px; font-size: 0.8rem;">退室</a>
+            </div>
+        </header>
+
+        <!-- 卓エリア -->
+        <main class="table-area">
+
+            <!-- 中央（河） -->
+            <div class="table-center">
+                <!-- リーチ棒（各座席方向） -->
+                <div class="riichi-stick-marker riichi-stick-0" id="riichi-stick-0" style="display:none;"></div>
+                <div class="riichi-stick-marker riichi-stick-1" id="riichi-stick-1" style="display:none;"></div>
+                <div class="riichi-stick-marker riichi-stick-2" id="riichi-stick-2" style="display:none;"></div>
+                <div class="riichi-stick-marker riichi-stick-3" id="riichi-stick-3" style="display:none;"></div>
+
+                <!-- 四方の河 -->
+                <div class="discard-wrapper discard-self">
+                    <div class="discard-area" id="discards-0"></div>
+                </div>
+                <div class="discard-wrapper discard-right">
+                    <div class="discard-area" id="discards-1"></div>
+                </div>
+                <div class="discard-wrapper discard-opposite">
+                    <div class="discard-area" id="discards-2"></div>
+                </div>
+                <div class="discard-wrapper discard-left">
+                    <div class="discard-area" id="discards-3"></div>
+                </div>
+            </div>
+
+            <!-- 対面（上家 / Player 2） -->
+            <div class="player-area player-area-opposite">
+                <div class="player-info" id="player-info-2">
+                    <span class="player-wind" id="wind-2">西</span>
+                    <span class="player-name" id="name-2">Player 2</span>
+                    <span class="player-score" id="score-2">25000</span>
+                </div>
+                <!-- 手牌と副露のコンテナ -->
+                <div class="hand-container" id="hand-2"></div>
+                <div class="player-melds" id="melds-2"></div>
+            </div>
+
+            <!-- 上家（左 / Player 3） -->
+            <div class="player-area player-area-left">
+                <div class="player-info" id="player-info-3">
+                    <span class="player-wind" id="wind-3">北</span>
+                    <span class="player-name" id="name-3">Player 3</span>
+                    <span class="player-score" id="score-3">25000</span>
+                </div>
+                <div class="hand-container" id="hand-3"></div>
+                <div class="player-melds" id="melds-3"></div>
+            </div>
+
+            <!-- 下家（右 / Player 1） -->
+            <div class="player-area player-area-right">
+                <div class="player-info" id="player-info-1">
+                    <span class="player-wind" id="wind-1">南</span>
+                    <span class="player-name" id="name-1">Player 1</span>
+                    <span class="player-score" id="score-1">25000</span>
+                </div>
+                <div class="hand-container" id="hand-1"></div>
+                <div class="player-melds" id="melds-1"></div>
+            </div>
+
+            <!-- 自家（下 / Player 0） -->
+            <div class="player-area player-area-self">
+                <div class="player-info" id="player-info-0">
+                    <span class="player-wind" id="wind-0">東</span>
+                    <span class="player-name" id="name-0">あなた</span>
+                    <span class="player-score" id="score-0">25000</span>
+                    <div class="player-options" style="margin-left: auto; display: flex; gap: 8px; font-size: 0.8rem; color: #ccc;">
+                        <label><input type="checkbox" id="chk-no-naki"> 鳴きなし</label>
+                        <label><input type="checkbox" id="chk-auto-agari"> 自動和了</label>
+                    </div>
+                </div>
+                <!-- 待ち牌表示 -->
+                <div id="machi-display" class="machi-display" style="display:none;"></div>
+                
+                <div class="hand-container" id="hand-0"></div>
+                <!-- 自家の副露は手牌の右側に配置 -->
+                <div class="player-melds" id="melds-0"></div>
+            </div>
+
+        </main>
+
+        <!-- アクションパネル -->
+        <div class="action-panel" id="action-panel">
+            <button class="action-btn action-btn-tsumo" id="btn-tsumo">ツモ</button>
+            <button class="action-btn action-btn-ron" id="btn-ron">ロン</button>
+            <button class="action-btn action-btn-riichi" id="btn-riichi">リーチ</button>
+            <button class="action-btn action-btn-pon" id="btn-pon">ポン</button>
+            <button class="action-btn action-btn-chi" id="btn-chi">チー</button>
+            <button class="action-btn action-btn-kan" id="btn-kan">カン</button>
+            <button class="action-btn action-btn-kita" id="btn-kita"
+                style="display:none; background:var(--bg-table-felt); color:white; border:1px solid white;">北抜き</button>
+            <button class="action-btn action-btn-skip" id="btn-skip">スキップ</button>
+            <!-- 「あなたの番です」バナー -->
+            <div id="your-turn-banner" class="your-turn-banner">あなたの番です</div>
+        </div>
+
+        <!-- リザルトモーダル等 -->
+        <div class="modal-overlay" id="result-modal">
+            <div class="modal-content result-content">
+                <h2 id="result-title">和了</h2>
+                <p id="result-label" class="result-label"></p>
+                <div id="result-yaku-list" class="yaku-list"></div>
+                <div class="total-score" id="result-score">8000点</div>
+                <button class="btn btn-primary" id="btn-next-round">次の局へ</button>
+            </div>
+        </div>
+
+        <!-- 役一覧モーダル -->
+        <div class="modal-overlay" id="yaku-modal">
+            <div class="modal-content yaku-modal-content"
+                style="width: 90vw; height: 90vh; padding: 0; display: flex; flex-direction: column; overflow: hidden;">
+                <div
+                    style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: var(--bg-card); border-bottom: 1px solid var(--border-color);">
+                    <h3 style="margin: 0; color: var(--accent-gold);">役一覧</h3>
+                    <button id="btn-close-yaku" class="btn btn-ghost" style="padding: 4px 12px;">閉じる</button>
+                </div>
+                <iframe id="yaku-iframe" style="flex: 1; border: none; width: 100%; height: 100%;"
+                    loading="lazy"></iframe>
+            </div>
+        </div>
+
+        <script src="js/game/ProfileManager.js"></script>
+        <script src="js/net/WebSocketClient.js"></script>
+        <script src="js/net/WebRTCManager.js"></script>
+        <script src="js/net/MessageProtocol.js"></script>
+        <script src="js/game/TileRenderer.js"></script>
+        <script src="js/game/GameBoard.js"></script>
+        <script src="js/game/ActionPanel.js"></script>
+        <script src="js/game/AiGameEngine.js"></script>
+        <script src="js/game/NetworkGameEngine.js"></script>
+        <script src="js/game/SoundManager.js"></script>
+
+        <script>
+            document.body.addEventListener('click', () => {
+                if (window.soundManager) window.soundManager.init();
+            }, { once: true });
+
+            // Service Worker の登録 (PWA対応)
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('/sw.js')
+                        .then(registration => {
+                            console.log('ServiceWorker registration successful with scope: ', registration.scope);
+                        }, err => {
+                            console.log('ServiceWorker registration failed: ', err);
+                        });
+                });
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                const btnMute = document.getElementById('btn-toggle-mute');
+                if (btnMute) {
+                    btnMute.addEventListener('click', (e) => {
+                        e.stopPropagation(); // background clickを防ぐ（念のため）
+                        if (window.soundManager) {
+                            window.soundManager.init();
+                            const isMuted = window.soundManager.toggleMute();
+                            btnMute.textContent = isMuted ? '🔇' : '🔊';
+                        }
+                    });
+                }
+            });
+            (function () {
+                // カスタマイズマットの適用
+                if (typeof ProfileManager !== 'undefined') {
+                    const data = ProfileManager.load();
+                    const matColor = data.equipped && data.equipped.mat ? data.equipped.mat : 'green';
+                    const tableArea = document.querySelector('.table-area');
+                    if (tableArea) {
+                        if (matColor === 'blue') tableArea.style.background = '#1e3a8a';
+                        else if (matColor === 'red') tableArea.style.background = '#7f1d1d';
+                        else if (matColor === 'black') tableArea.style.background = '#111827';
+                        else tableArea.style.background = 'var(--bg-table-felt)';
+                    }
+                }
+
+                const params = new URLSearchParams(window.location.search);
+                const mode = params.get('mode');
+
+                if (mode === 'ai') {
+                    const playerCount = parseInt(params.get('players') || '4');
+                    const engineMaxRound = parseInt(params.get('rounds') || '4');
+                    const aiLevel = params.get('aiLevel') || 'normal';
+                    const board = new GameBoard();
+                    const actionPanel = new ActionPanel();
+                    const engine = new AiGameEngine(playerCount, engineMaxRound, aiLevel);
+
+                    // 牌クリック/ドラッグ → 打牌
+                    board.onTileClick = (tile, action) => {
+                        if (action === 'discard') {
+                            engine.playerDiscard(tile.id);
+                        }
+                    };
+
+                    // 三麻の場合、左のプレイヤーエリアを非表示
+                    if (playerCount === 3) {
+                        const leftArea = document.querySelector('.player-area-left');
+                        if (leftArea) leftArea.style.display = 'none';
+                        const leftDiscards = document.querySelector('.discards-left');
+                        if (leftDiscards) leftDiscards.style.display = 'none';
+                    }
+
+                    engine.init(board, actionPanel);
+                } else if (mode === 'online') {
+                    // オンライン対戦モード
+                    const roomId = sessionStorage.getItem('roomId') || params.get('roomId');
+                    const playerId = sessionStorage.getItem('playerId');
+                    const playersParam = sessionStorage.getItem('players');
+                    let playersInfo = [];
+
+                    if (playersParam) {
+                        try {
+                            playersInfo = JSON.parse(playersParam);
+                        } catch (e) {
+                            console.error('Failed to parse players info', e);
+                        }
+                    }
+
+                    if (!roomId || !playerId) {
+                        alert('セッション情報がありません。ロビーに戻ります。');
+                        window.location.href = 'index.html';
+                        return;
+                    }
+
+                    const board = new GameBoard();
+                    const actionPanel = new ActionPanel();
+                    
+                    // index.html で作成したものと同じURLでWebSocketClientを作る
+                    const wsClient = new WebSocketClient('http://localhost:8080');
+                    wsClient.playerId = playerId; // playerIdを引き継ぎ
+
+                    wsClient.connect().then(() => {
+                        console.log('[game.html] STOMP connected');
+                        const engine = new NetworkGameEngine(roomId, playerId, playersInfo, wsClient);
+
+                        // 盤面からのクリックイベント（打牌）
+                        board.onTileClick = (tile, action) => {
+                            if (action === 'discard') {
+                                engine.playerDiscard(tile.id);
+                            }
+                        };
+
+                        engine.init(board, actionPanel);
+                    }).catch(err => {
+                        console.error('WS Connection error:', err);
+                        alert('サーバーへの接続に失敗しました。');
+                    });
+                }
+            })();
+        </script>
+</body>
+
+</html>

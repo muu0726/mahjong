@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>麻雀オンライン — 役一覧</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/tiles.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <style>
+        .yaku-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .yaku-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .yaku-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .yaku-search {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px 20px;
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-input);
+            color: var(--text-color);
+            margin: 0 auto 30px;
+            display: block;
+        }
+
+        .yaku-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .yaku-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .yaku-card h2 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--accent-gold);
+            margin-bottom: 12px;
+        }
+
+        .yaku-badge {
+            font-size: 0.8rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: var(--bg-table-felt);
+            color: #fff;
+            border: 1px solid var(--border-color);
+        }
+
+        .yaku-badge.menzen {
+            border-color: #ef4444;
+            color: #fca5a5;
+        }
+
+        .yaku-badge.kuisagari {
+            border-color: #fbbf24;
+            color: #fcd34d;
+        }
+
+        .yaku-desc {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .yaku-tiles {
+            display: flex;
+            gap: 4px;
+            padding: 12px;
+            background: var(--bg-table-felt);
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="yaku-container">
+        <header class="yaku-header">
+            <h1>🀄 麻雀役一覧</h1>
+            <p style="color:var(--text-secondary);">麻雀の基本役から役満まで、条件と狙い方を分かりやすく解説します。</p>
+
+            <input type="text" id="yaku-search" class="yaku-search" placeholder="役名を検索... (例: タンヤオ)">
+
+            <div class="yaku-filter" id="filter-buttons">
+                <button class="filter-btn active" data-filter="all">すべて</button>
+                <button class="filter-btn" data-filter="1">1翻</button>
+                <button class="filter-btn" data-filter="2">2翻</button>
+                <button class="filter-btn" data-filter="3">3翻</button>
+                <button class="filter-btn" data-filter="6">6翻</button>
+                <button class="filter-btn" data-filter="yakuman">役満</button>
+            </div>
+        </header>
+
+        <main class="yaku-grid" id="yaku-grid">
+            <!-- JSで動的生成 -->
+        </main>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="index.html" class="btn btn-ghost">🏠 ロビーに戻る</a>
+        </div>
+    </div>
+
+    <script src="js/game/TileRenderer.js"></script>
+    <script>
+        const YAKU_LIST = [
+            { han: '1', name: '立直 (リーチ)', condition: 'menzen', desc: '門前でテンパイし、1000点を供託して宣言する。以後手牌を変えられないが1翻が付く。', tiles: ['MAN_1', 'MAN_2', 'MAN_3', 'PIN_4', 'PIN_5', 'PIN_6', 'SOU_8', 'SOU_8', 'SOU_8', 'TON', 'TON', 'TON', 'HAKU'] },
+            { han: '1', name: '門前清自摸和 (メンゼンツモ)', condition: 'menzen', desc: '鳴かずに（門前の状態で）ツモでアガる。シンプルだが確実に1翻つく重要な役。', tiles: ['MAN_2', 'MAN_3', 'MAN_4', 'PIN_5', 'PIN_5', 'PIN_5', 'SOU_3', 'SOU_4', 'SOU_5', 'MAN_6', 'MAN_7', 'MAN_8', 'PIN_2'] },
+            { han: '1', name: '断幺九 (タンヤオ)', condition: 'ok', desc: '2〜8の数牌のみを使って手牌を完成させる。1・9・字牌を含まない。鳴いてもOK。', tiles: ['MAN_2', 'MAN_3', 'MAN_4', 'PIN_5', 'PIN_5', 'PIN_5', 'SOU_3', 'SOU_4', 'SOU_5', 'MAN_6', 'MAN_7', 'MAN_8', 'PIN_2'] },
+            { han: '1', name: '平和 (ピンフ)', condition: 'menzen', desc: '4つの順子と役牌以外の雀頭で構成され、待ちが両面待ちであること。門前限定。', tiles: ['MAN_2', 'MAN_3', 'MAN_4', 'PIN_4', 'PIN_5', 'PIN_6', 'SOU_2', 'SOU_3', 'SOU_4', 'SOU_7', 'SOU_8', 'SOU_9', 'TON'] },
+            { han: '1', name: '役牌 (ヤクハイ)', condition: 'ok', desc: '白・發・中、または自分の風・場の風のどれかを3枚集める。鳴いてもOK。', tiles: ['HAKU', 'HAKU', 'HAKU', 'MAN_2', 'MAN_3', 'MAN_4', 'PIN_5', 'PIN_6', 'PIN_7', 'SOU_8', 'SOU_8', 'SOU_8', 'TON'] },
+            { han: '1', name: '一発 (イッパツ)', condition: 'menzen', desc: 'リーチ宣言後、次の自分のツモまでの1巡以内にアガると成立。鳴きが入ると消滅。', tiles: ['MAN_1', 'MAN_2', 'MAN_3', 'PIN_4', 'PIN_5', 'PIN_6', 'SOU_8', 'SOU_8', 'SOU_8', 'TON', 'TON', 'TON', 'HAKU'] },
+            { han: '1', name: 'ドラ', condition: 'ok', desc: 'ドラ表示牌の次の牌がドラ。手牌にドラがあれば1枚につき1翻加算。赤ドラ(赤い5)も同様。', tiles: ['MAN_5', 'PIN_5', 'SOU_5'] },
+            { han: '2', name: '七対子 (チートイツ)', condition: 'menzen', desc: '同じ牌2枚×7組で手牌を完成させる特殊形。面子を作る必要がない。門前限定。', tiles: ['MAN_2', 'MAN_2', 'PIN_4', 'PIN_4', 'SOU_6', 'SOU_6', 'MAN_8', 'MAN_8', 'TON', 'TON', 'HAKU', 'HAKU', 'CHUN'] },
+            { han: '2', name: '三色同順 (サンショク)', condition: 'kuisagari', desc: '萬子・筒子・索子のそれぞれで同じ数字の並びの順子を作る。（鳴くと1翻）', tiles: ['MAN_1', 'MAN_2', 'MAN_3', 'PIN_1', 'PIN_2', 'PIN_3', 'SOU_1', 'SOU_2', 'SOU_3', 'MAN_7', 'MAN_8', 'MAN_9', 'TON'] },
+            { han: '2', name: '一気通貫 (イッツー)', condition: 'kuisagari', desc: '同じ種類の数牌で123、456、789の順子を作る。（鳴くと1翻）', tiles: ['MAN_1', 'MAN_2', 'MAN_3', 'MAN_4', 'MAN_5', 'MAN_6', 'MAN_7', 'MAN_8', 'MAN_9', 'PIN_2', 'PIN_3', 'PIN_4', 'TON'] },
+            { han: '2', name: '対々和 (トイトイ)', condition: 'ok', desc: '4つの面子をすべて刻子（同じ牌3枚）で揃える。', tiles: ['MAN_2', 'MAN_2', 'MAN_2', 'PIN_4', 'PIN_4', 'PIN_4', 'SOU_8', 'SOU_8', 'SOU_8', 'TON', 'TON', 'TON', 'HAKU'] },
+            { han: '3', name: '混一色 (ホンイツ)', condition: 'kuisagari', desc: '1種類の数牌と字牌のみで手牌を完成させる。（鳴くと2翻）', tiles: ['MAN_1', 'MAN_2', 'MAN_3', 'MAN_5', 'MAN_5', 'MAN_5', 'MAN_7', 'MAN_8', 'MAN_9', 'HAKU', 'HAKU', 'HAKU', 'TON'] },
+            { han: '6', name: '清一色 (チンイツ)', condition: 'kuisagari', desc: '字牌を含まず、1種類の数牌のみで手牌を完成させる。（鳴くと5翻）', tiles: ['MAN_1', 'MAN_1', 'MAN_1', 'MAN_2', 'MAN_3', 'MAN_4', 'MAN_5', 'MAN_6', 'MAN_7', 'MAN_8', 'MAN_8', 'MAN_8', 'MAN_9'] },
+            { han: 'yakuman', name: '国士無双', condition: 'menzen', desc: '1・9・字牌（全13種類）を1枚ずつ揃え、どれか1種類を2枚にする。', tiles: ['MAN_1', 'MAN_9', 'PIN_1', 'PIN_9', 'SOU_1', 'SOU_9', 'TON', 'NAN', 'SHA', 'PEI', 'HAKU', 'HATSU', 'CHUN'] },
+            { han: 'yakuman', name: '大三元', condition: 'ok', desc: '白・發・中の3種類すべてを刻子（3枚）にする。', tiles: ['HAKU', 'HAKU', 'HAKU', 'HATSU', 'HATSU', 'HATSU', 'CHUN', 'CHUN', 'CHUN', 'MAN_2', 'MAN_3', 'MAN_4', 'TON'] },
+            { han: 'yakuman', name: '四暗刻', condition: 'menzen', desc: '鳴かずに（暗刻で）4つの刻子を作る。ツモあがりが必要な場合あり。', tiles: ['MAN_2', 'MAN_2', 'MAN_2', 'PIN_4', 'PIN_4', 'PIN_4', 'SOU_8', 'SOU_8', 'SOU_8', 'TON', 'TON', 'TON', 'HAKU'] }
+        ];
+
+        const grid = document.getElementById('yaku-grid');
+
+        function renderYakuList(filterHan = 'all', searchQuery = '') {
+            grid.innerHTML = '';
+
+            YAKU_LIST.forEach(yaku => {
+                // 絞り込み条件
+                if (filterHan !== 'all' && yaku.han !== filterHan) return;
+                if (searchQuery && !yaku.name.includes(searchQuery) && !yaku.desc.includes(searchQuery)) return;
+
+                const card = document.createElement('article');
+                card.className = 'yaku-card';
+
+                let badgeClass = 'ok';
+                let badgeText = '鳴きOK';
+                if (yaku.condition === 'menzen') { badgeClass = 'menzen'; badgeText = '門前限定'; }
+                if (yaku.condition === 'kuisagari') { badgeClass = 'kuisagari'; badgeText = '喰い下がり'; }
+
+                let hanLabel = yaku.han === 'yakuman' ? '役満' : yaku.han + '翻';
+
+                card.innerHTML = `
+                    <h2>
+                        <span style="display:inline-block;background:var(--accent-gold);color:#000;padding:2px 8px;border-radius:4px;font-size:1rem;">${hanLabel}</span>
+                        ${yaku.name}
+                        <span class="yaku-badge ${badgeClass}">${badgeText}</span>
+                    </h2>
+                    <p class="yaku-desc">${yaku.desc}</p>
+                    <div class="yaku-tiles"></div>
+                `;
+
+                // 牌の描画
+                if (typeof TileRenderer !== 'undefined') {
+                    const tilesContainer = card.querySelector('.yaku-tiles');
+                    yaku.tiles.forEach(tile => {
+                        tilesContainer.appendChild(TileRenderer.createFaceTile(tile));
+                    });
+                    // アガリ牌（もう1枚追加してお手本にする）
+                    tilesContainer.appendChild(TileRenderer.createFaceTile(yaku.tiles[yaku.tiles.length - 1], { isTsumo: true }));
+                }
+
+                grid.appendChild(card);
+            });
+        }
+
+        // イベントリスナー
+        document.getElementById('filter-buttons').addEventListener('click', e => {
+            if (e.target.tagName !== 'BUTTON') return;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            e.target.classList.add('active');
+            renderYakuList(e.target.dataset.filter, document.getElementById('yaku-search').value);
+        });
+
+        document.getElementById('yaku-search').addEventListener('input', e => {
+            const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+            renderYakuList(activeFilter, e.target.value);
+        });
+
+        // 初期構築
+        renderYakuList();
+    </script>
+</body>
+
+</html>

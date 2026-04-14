@@ -1,0 +1,639 @@
+/* ═══════════════════════════════════════
+   完璧なレスポンシブ対応 — 縦横両対応
+   ═══════════════════════════════════════ */
+
+/* ── 共通タッチ最適化 ── */
+@media (pointer: coarse) {
+    .interactive-hand .tile-face {
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
+        touch-action: none;
+    }
+
+    .tile-face:active {
+        transform: translateY(-8px);
+        box-shadow:
+            inset 0 2px 0 rgba(255, 255, 255, 0.9),
+            inset 0 -3px 0 #c4b99a,
+            0 8px 16px rgba(0, 0, 0, 0.3),
+            0 0 0 2px rgba(59, 130, 246, 0.4);
+    }
+
+    .btn {
+        min-height: 44px;
+        min-width: 44px;
+    }
+
+    .action-card {
+        min-height: 90px;
+    }
+}
+
+/* ═══════════════════════════════════════
+   デスクトップ（1201px＋）: フルサイズ
+   ═══════════════════════════════════════ */
+/* デフォルトのスタイルがデスクトップ用 */
+
+/* ═══════════════════════════════════════
+   タブレット横 (769px〜1200px)
+   ═══════════════════════════════════════ */
+@media (max-width: 1200px) {
+    .game-header {
+        padding: 4px 12px;
+    }
+
+    .round-label {
+        font-size: 0.9rem;
+    }
+
+    .honba-label, .riichi-sticks, .wall-count {
+        font-size: 0.75rem;
+    }
+
+    .table-center {
+        width: min(460px, 68vw);
+        height: min(460px, 68vh);
+    }
+
+    .player-area-self .hand-container {
+        transform: scale(1.0);
+    }
+
+    .player-area-opposite .hand-container {
+        transform: scale(0.65) rotate(180deg);
+    }
+
+    .player-area-right .hand-container,
+    .player-area-left .hand-container {
+        transform: scale(0.65) rotate(-90deg);
+    }
+
+    .player-area-left .hand-container {
+        transform: scale(0.65) rotate(90deg);
+    }
+}
+
+/* ═══════════════════════════════════════
+   タブレット縦 (481px〜768px)
+   ═══════════════════════════════════════ */
+@media (max-width: 768px) {
+    .game-header {
+        padding: 3px 10px;
+        font-size: 0.7rem;
+    }
+
+    .dora-header-display {
+        padding: 2px 8px;
+        max-height: 32px;
+    }
+
+    .dora-label {
+        font-size: 0.65rem;
+    }
+
+    .tile {
+        width: 34px;
+        height: 48px;
+    }
+
+    .tile-emoji {
+        font-size: 36px;
+    }
+
+    .table-center {
+        width: min(400px, 65vw);
+        height: min(400px, 60vh);
+    }
+
+    .discard-area {
+        grid-template-columns: repeat(6, 24px);
+        grid-auto-rows: 33px;
+    }
+
+    .discard-area .tile {
+        width: 24px;
+        height: 33px;
+    }
+
+    .discard-area .tile-emoji {
+        font-size: 18px;
+    }
+
+    .player-info {
+        padding: 3px 10px;
+        font-size: 0.7rem;
+    }
+
+    .player-name {
+        font-size: 0.8rem;
+    }
+
+    .player-score {
+        font-size: 0.9rem;
+    }
+
+    .player-wind {
+        font-size: 0.95rem;
+    }
+
+    .player-area-self .hand-container {
+        transform: scale(0.9);
+    }
+
+    .player-area-opposite .hand-container {
+        transform: scale(0.55) rotate(180deg);
+    }
+
+    .player-area-right .hand-container,
+    .player-area-left .hand-container {
+        transform: scale(0.55) rotate(-90deg);
+    }
+
+    .player-area-left .hand-container {
+        transform: scale(0.55) rotate(90deg);
+    }
+
+    .lobby-actions {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .action-btn {
+        padding: 8px 18px;
+        font-size: 1rem;
+    }
+
+    .meld-group .tile {
+        width: 26px;
+        height: 36px;
+        font-size: 24px;
+    }
+}
+
+/* ═══════════════════════════════════════
+   スマホ: 縦画面対応（480px以下）
+   ここが最大のポイント：縦でもプレイ可能に
+   ═══════════════════════════════════════ */
+@media (max-width: 480px) {
+    body {
+        font-size: 13px;
+    }
+
+    /* ロビー */
+    .lobby-title {
+        font-size: 1.3rem !important;
+    }
+
+    .lobby-actions {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 0.4rem !important;
+    }
+
+    .action-card {
+        padding: 0.7rem !important;
+    }
+
+    .action-card-icon {
+        font-size: 1.6rem !important;
+    }
+
+    .action-card-title {
+        font-size: 0.8rem !important;
+    }
+
+    .action-card-desc {
+        display: none;
+    }
+
+    /* 対局画面 */
+    .game-header {
+        padding: 2px 8px;
+        font-size: 0.65rem;
+        gap: 4px;
+    }
+
+    .round-label {
+        font-size: 0.8rem;
+    }
+
+    .honba-label, .riichi-sticks {
+        font-size: 0.65rem;
+    }
+
+    .wall-count {
+        font-size: 0.7rem;
+    }
+
+    .dora-header-display {
+        padding: 2px 6px;
+        max-height: 28px;
+        gap: 4px;
+    }
+
+    .dora-label {
+        font-size: 0.6rem;
+    }
+
+    .menu-button .btn {
+        padding: 2px 6px !important;
+        font-size: 0.7rem !important;
+    }
+
+    /* 牌のサイズ縮小 */
+    .tile {
+        width: 26px;
+        height: 36px;
+    }
+
+    .tile-emoji {
+        font-size: 26px;
+    }
+
+    /* 卓エリア */
+    .table-center {
+        width: 280px;
+        height: 280px;
+    }
+
+    .discard-wrapper {
+        width: 132px;
+        height: 115px;
+    }
+
+    .discard-area {
+        grid-template-columns: repeat(6, 21px);
+        grid-auto-rows: 28px;
+        gap: 1px;
+    }
+
+    .discard-area .tile {
+        width: 21px;
+        height: 28px;
+    }
+
+    .discard-area .tile-emoji {
+        font-size: 15px;
+    }
+
+    /* 手牌 */
+    .hand-container {
+        gap: 0px;
+    }
+
+    .player-area-self .hand-container {
+        transform: scale(0.85);
+    }
+
+    .player-area-opposite .hand-container {
+        transform: scale(0.45) rotate(180deg);
+    }
+
+    .player-area-right .hand-container {
+        transform: scale(0.45) rotate(-90deg);
+    }
+
+    .player-area-left .hand-container {
+        transform: scale(0.45) rotate(90deg);
+    }
+
+    /* プレイヤー情報 */
+    .player-info {
+        padding: 2px 8px;
+        font-size: 0.6rem;
+        gap: 4px;
+    }
+
+    .player-name {
+        font-size: 0.7rem;
+    }
+
+    .player-score {
+        font-size: 0.75rem;
+    }
+
+    .player-wind {
+        font-size: 0.8rem;
+    }
+
+    .player-area-self .player-info {
+        left: -120px;
+        bottom: 50px;
+    }
+
+    .player-area-opposite .player-info {
+        left: -120px;
+        top: 40px;
+    }
+
+    .player-area-right .player-info {
+        right: 25px;
+        bottom: -60px;
+    }
+
+    .player-area-left .player-info {
+        left: 25px;
+        bottom: -60px;
+    }
+
+    /* アクションパネル */
+    .action-panel {
+        bottom: 18%;
+        right: 5%;
+        gap: 6px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    .action-btn {
+        padding: 8px 14px;
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+    }
+
+    /* 副露 */
+    .meld-group .tile {
+        width: 22px;
+        height: 30px;
+        font-size: 20px;
+    }
+
+    .player-area-self .player-melds {
+        margin-left: 40px;
+    }
+
+    /* ツモ牌マージン */
+    .tsumo-tile {
+        margin-left: 6px !important;
+    }
+
+    /* バナー */
+    .your-turn-banner {
+        font-size: 1.1rem;
+        padding: 8px 20px;
+    }
+
+    /* 点数移動 */
+    .score-transfer {
+        font-size: 1.8rem;
+    }
+
+    /* リーチ棒 */
+    .riichi-stick-marker {
+        width: 40px;
+        height: 4px;
+    }
+
+    .riichi-stick-0 { bottom: 115px; }
+    .riichi-stick-1 { right: 115px; }
+    .riichi-stick-2 { top: 115px; }
+    .riichi-stick-3 { left: 115px; }
+
+    /* チャット */
+    .chat-panel {
+        width: 240px !important;
+        bottom: 6px !important;
+        right: 6px !important;
+    }
+
+    /* モーダル */
+    .modal-content {
+        max-width: 90vw;
+        padding: 20px;
+    }
+
+    .result-score {
+        font-size: 1.8rem;
+    }
+
+    .result-yaku-item {
+        font-size: 0.85rem;
+        padding: 4px 2px;
+    }
+}
+
+/* ═══════════════════════════════════════
+   超小画面 (iPhone SE等 360px以下)
+   ═══════════════════════════════════════ */
+@media (max-width: 360px) {
+    .tile {
+        width: 22px;
+        height: 30px;
+    }
+
+    .tile-emoji {
+        font-size: 22px;
+    }
+
+    .table-center {
+        width: 240px;
+        height: 240px;
+    }
+
+    .discard-wrapper {
+        width: 112px;
+        height: 100px;
+    }
+
+    .discard-area {
+        grid-template-columns: repeat(6, 18px);
+        grid-auto-rows: 24px;
+    }
+
+    .discard-area .tile {
+        width: 18px;
+        height: 24px;
+    }
+
+    .discard-area .tile-emoji {
+        font-size: 13px;
+    }
+
+    .player-area-self .hand-container {
+        transform: scale(0.75);
+    }
+
+    .player-area-opposite .hand-container {
+        transform: scale(0.38) rotate(180deg);
+    }
+
+    .player-area-right .hand-container {
+        transform: scale(0.38) rotate(-90deg);
+    }
+
+    .player-area-left .hand-container {
+        transform: scale(0.38) rotate(90deg);
+    }
+
+    .action-btn {
+        padding: 6px 10px;
+        font-size: 0.75rem;
+    }
+
+    .meld-group .tile {
+        width: 18px;
+        height: 26px;
+        font-size: 16px;
+    }
+
+    .riichi-stick-0 { bottom: 100px; }
+    .riichi-stick-1 { right: 100px; }
+    .riichi-stick-2 { top: 100px; }
+    .riichi-stick-3 { left: 100px; }
+}
+
+/* ═══════════════════════════════════════
+   横向き最適化 (Landscape)
+   ═══════════════════════════════════════ */
+@media (max-height: 500px) and (orientation: landscape) {
+    .game-header {
+        padding: 2px 8px;
+    }
+
+    .menu-button {
+        margin-right: 16px;
+    }
+
+    .tile {
+        width: 30px;
+        height: 42px;
+    }
+
+    .tile-emoji {
+        font-size: 34px;
+    }
+
+    .hand-container .tile {
+        width: 30px;
+        height: 42px;
+    }
+
+    .discard-area .tile {
+        width: 20px;
+        height: 28px;
+    }
+
+    .discard-area .tile-emoji {
+        font-size: 14px;
+    }
+
+    .discard-area {
+        grid-template-columns: repeat(6, 20px);
+        grid-auto-rows: 28px;
+        gap: 1px;
+    }
+
+    .table-center {
+        width: min(380px, 55vw);
+        height: min(380px, 80vh);
+    }
+
+    .hand-container {
+        padding: 2px;
+    }
+
+    .player-info {
+        padding: 2px 6px;
+        font-size: 0.6rem;
+        transform: scale(0.8);
+        white-space: nowrap;
+    }
+
+    .player-area-right .player-info {
+        right: -25px;
+        bottom: -15px;
+    }
+
+    .player-area-left .player-info {
+        left: -25px;
+        bottom: -15px;
+    }
+
+    .player-area-opposite .player-info {
+        top: 25px;
+    }
+
+    .player-area-self .hand-container {
+        transform: scale(0.85);
+        transform-origin: bottom center;
+    }
+
+    .player-area-left .hand-container,
+    .player-area-right .hand-container {
+        transform: scale(0.55) rotate(-90deg);
+    }
+
+    .player-area-left .hand-container {
+        transform: scale(0.55) rotate(90deg);
+    }
+
+    .player-area-opposite .hand-container {
+        transform: scale(0.55) rotate(180deg);
+    }
+
+    .action-btn {
+        padding: 6px 14px;
+        font-size: 0.9rem;
+    }
+
+    .meld-group .tile {
+        width: 24px;
+        height: 32px;
+        font-size: 22px;
+    }
+}
+
+/* ═══════════════════════════════════════
+   スマホ横向き (高さ400px以下)
+   ═══════════════════════════════════════ */
+@media (max-height: 400px) and (orientation: landscape) {
+    .player-area-self .hand-container {
+        transform: scale(0.75);
+    }
+
+    .player-area-opposite .hand-container {
+        transform: scale(0.45) rotate(180deg);
+    }
+
+    .player-area-right .hand-container {
+        transform: scale(0.45) rotate(-90deg);
+    }
+
+    .player-area-left .hand-container {
+        transform: scale(0.45) rotate(90deg);
+    }
+
+    .table-center {
+        width: min(300px, 50vw);
+        height: min(300px, 80vh);
+    }
+
+    .discard-area {
+        grid-template-columns: repeat(6, 17px);
+        grid-auto-rows: 23px;
+    }
+
+    .discard-area .tile {
+        width: 17px;
+        height: 23px;
+    }
+
+    .discard-area .tile-emoji {
+        font-size: 12px;
+    }
+}
+
+/* ═══════════════════════════════════════
+   PWA safe area
+   ═══════════════════════════════════════ */
+@supports (padding: env(safe-area-inset-bottom)) {
+    .game-footer,
+    .action-panel {
+        padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+    }
+
+    .game-container,
+    .lobby-container {
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+    }
+}

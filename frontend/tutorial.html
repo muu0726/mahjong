@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>麻雀チュートリアル</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/tiles.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <style>
+        .tutorial-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .tutorial-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .lesson {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .lesson h2 {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            color: var(--accent-gold);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .lesson-number {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 32px;
+            height: 32px;
+            background: var(--accent-gold);
+            color: #000;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .lesson p {
+            margin-bottom: 16px;
+            line-height: 1.8;
+            color: var(--text-color);
+        }
+
+        .tile-showcase {
+            display: flex;
+            gap: 4px;
+            padding: 20px;
+            background: var(--bg-table-felt);
+            border-radius: 8px;
+            margin: 20px 0;
+            overflow-x: auto;
+            border: 2px solid var(--border-color);
+            box-shadow: inset 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .tutorial-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* プログレストラッカー */
+        .progress-tracker {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 40px;
+        }
+
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .progress-dot.current {
+            background: var(--accent-gold);
+            transform: scale(1.3);
+        }
+
+        .progress-dot.completed {
+            background: var(--primary-color);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="tutorial-container">
+        <header class="tutorial-header">
+            <h1>🎓 麻雀チュートリアル</h1>
+            <p style="color:var(--text-secondary);">初心者向け ステップバイステップガイド</p>
+        </header>
+
+        <div class="progress-tracker" id="progress">
+            <div class="progress-dot current" data-step="1"></div>
+            <div class="progress-dot" data-step="2"></div>
+            <div class="progress-dot" data-step="3"></div>
+            <div class="progress-dot" data-step="4"></div>
+            <div class="progress-dot" data-step="5"></div>
+            <div class="progress-dot" data-step="6"></div>
+            <div class="progress-dot" data-step="7"></div>
+            <div class="progress-dot" data-step="8"></div>
+        </div>
+
+        <!-- レッスン1: 牌の種類 -->
+        <div class="lesson" id="lesson-1">
+            <h2><span class="lesson-number">1</span> 牌の種類</h2>
+            <p>麻雀牌は全部で<strong>136枚</strong>（34種×各4枚）。大きく<strong>数牌</strong>と<strong>字牌</strong>に分かれます。</p>
+            <p><strong>萬子（マンズ）</strong> — 一〜九の漢数字 + 「萬」</p>
+            <div class="tile-showcase" id="tut-man"></div>
+            <p><strong>筒子（ピンズ）</strong> — 丸（●）の数で1〜9を表す</p>
+            <div class="tile-showcase" id="tut-pin"></div>
+            <p><strong>索子（ソウズ）</strong> — 竹（棒）の数で1〜9を表す</p>
+            <div class="tile-showcase" id="tut-sou"></div>
+            <p><strong>字牌</strong> — 風牌（東南西北）と三元牌（白發中）</p>
+            <div class="tile-showcase" id="tut-jihai"></div>
+        </div>
+
+        <!-- レッスン2: 和了の基本 -->
+        <div class="lesson" id="lesson-2" style="display:none;">
+            <h2><span class="lesson-number">2</span> 和了（アガリ）の基本形</h2>
+            <p>和了の基本は <strong>4面子 + 1雀頭 = 14枚</strong> です。</p>
+            <p><strong>面子（メンツ）</strong>は3枚1組。以下の2種類があります：</p>
+            <p><strong>順子（シュンツ）</strong> — 同じ種類の連続した3枚</p>
+            <div class="tile-showcase" id="tut-shuntsu"></div>
+            <p><strong>刻子（コウツ）</strong> — 同じ牌が3枚</p>
+            <div class="tile-showcase" id="tut-koutsu"></div>
+            <p><strong>雀頭（ジャントウ）</strong> — 同じ牌が2枚（アタマ）</p>
+            <div class="tile-showcase" id="tut-jantou"></div>
+        </div>
+
+        <!-- レッスン3: ゲームの流れ -->
+        <div class="lesson" id="lesson-3" style="display:none;">
+            <h2><span class="lesson-number">3</span> ゲームの流れ</h2>
+            <p>1. <strong>配牌</strong>：各プレイヤーに13枚ずつ配られます</p>
+            <p>2. <strong>ツモ</strong>：山から1枚引く → 手牌が14枚になる</p>
+            <p>3. <strong>打牌</strong>：不要な1枚を捨てる → 手牌が13枚に戻る</p>
+            <p>4. これを繰り返して <strong>和了を目指す</strong></p>
+            <p>※ 和了には最低<strong>1つの「役」</strong>が必要です。役がないとアガれません！</p>
+        </div>
+
+        <!-- レッスン4: 鳴き -->
+        <div class="lesson" id="lesson-4" style="display:none;">
+            <h2><span class="lesson-number">4</span> 鳴き（チー・ポン・カン）</h2>
+            <p>他のプレイヤーの捨て牌を使って面子を作ることを<strong>「鳴き」</strong>と呼びます。</p>
+            <p><strong>チー</strong> — 上家（左のプレイヤー）の捨て牌で順子を作る</p>
+            <p><strong>ポン</strong> — 誰の捨て牌でも刻子を作れる</p>
+            <p><strong>カン</strong> — 同じ牌4枚で槓子を作る（ドラが増える！）</p>
+            <p>⚠️ 鳴くと<strong>「門前」</strong>ではなくなり、一部の役が使えなくなります。</p>
+        </div>
+
+        <!-- レッスン5: 初心者向けの役 -->
+        <div class="lesson" id="lesson-5" style="display:none;">
+            <h2><span class="lesson-number">5</span> 覚えるべき基本役</h2>
+            <p><strong>リーチ（1翻）</strong> — 門前でテンパイ時に「リーチ」と宣言。1000点を供託し、以後手牌を変えられない。最も使う役。</p>
+            <p><strong>タンヤオ（1翻）</strong> — 2〜8の数牌のみで手を作る。1,9,字牌を含まない。鳴いてもOK。</p>
+            <p><strong>役牌（1翻）</strong> — 白・發・中、場風、自風の刻子。鳴いてもOK。</p>
+            <p><strong>ピンフ（1翻）</strong> — 4つの順子 + 役牌でない雀頭。両面待ち限定。門前限定。</p>
+            <p><strong>門前清自摩和（1翻）</strong> — 鳴かずにツモでアガるだけで成立する役。シンプルだが価値がある。</p>
+            <p><strong>七対子（2翻）</strong> — 同じ牌2枚×7組で手を作る特殊な形。面子は不要。</p>
+            <p>💡 <strong>まずはリーチとタンヤオを覚えましょう！</strong></p>
+        </div>
+
+        <!-- レッスン6: 点数 -->
+        <div class="lesson" id="lesson-6" style="display:none;">
+            <h2><span class="lesson-number">6</span> 点数の仕組み</h2>
+            <p>点数は<strong>翻（ハン）</strong>と<strong>符（フ）</strong>で決まります。翻が增えるほど高得点。</p>
+            <p>覚えやすい目安（子のロン）：</p>
+            <p>• 1翻30符 = <strong>1000点</strong></p>
+            <p>• 2翻30符 = <strong>2000点</strong></p>
+            <p>• 3翻30符 = <strong>3900点</strong></p>
+            <p>• 4翻30符 = <strong>7700点</strong></p>
+            <p>• 5翻以上 = <strong>満貫（8000点）</strong></p>
+            <p>• 6-7翻 = <strong>跳満（12000点）</strong></p>
+            <p>• 8-10翻 = <strong>倍満（16000点）</strong></p>
+            <p>• 11-12翻 = <strong>三倍満（24000点）</strong></p>
+            <p>• 13翻以上 = <strong>数え役満（32000点）</strong></p>
+            <p>• 役満 = <strong>32000点（親は48000点）</strong></p>
+            <p>※ 親のロンは子の1.5倍。ツモの場合は全員から弴取。</p>
+            <p>💡 <strong>ドラ</strong>は華牌の次の牌がドラ。手牌にドラ牌があればその枚数分の翻が加算されます。</p>
+        </div>
+
+        <!-- レッスン7: フリテン -->
+        <div class="lesson" id="lesson-7" style="display:none;">
+            <h2><span class="lesson-number">7</span> 要注意ルール：フリテン</h2>
+            <p><strong>自分が過去に捨てた牌（河にある牌）では、他人の捨て牌で「ロン」できません。</strong></p>
+            <p>例えば、過去に「🀇」を捨てていて、現在「🀇」「🀊」の両面待ちの場合、<br>誰かが「🀊」を捨ててもロンできません。（ツモ上がりは可能です）</p>
+            <p>⚠️ 待ち牌を変えるか、ツモにかける必要があります。</p>
+        </div>
+
+        <!-- レッスン8: 基本操作方法 -->
+        <div class="lesson" id="lesson-8" style="display: none;">
+            <h2><span class="lesson-number">8</span> 基本操作方法</h2>
+            <p><strong>牌を捨てる（打牌）</strong> —
+                自分の手番の際、手牌から捨てたい牌を<strong>クリックして選択</strong>（牌が浮き上がります）。浮いた牌をもう一度クリックすると捨てられます。</p>
+            <p><strong>リーチ宣言</strong> — テンパイ時、「リーチ」ボタンが表示されます。押すと1000点を供託してリーチ状態となります。以後手牌を変えられませんが、1翻が付きます。</p>
+            <p><strong>鳴き（チー・ポン・カン）</strong> — 他家の捨て牌で鳴ける場合、画面右下にアクションボタンが表示されます。「スキップ」を押すとパスできます。</p>
+            <p><strong>ロン・ツモ</strong> — テンパイ状態でアガリ牌が来たら「ロン」または「ツモ」ボタンが出ます。※フリテン時はロン不可。</p>
+            <p><strong>AI対戦</strong> — ロビーから「AI対戦」を選ぶことで、即座にAIと対局できます。四麻（4人打ち）と三麻（3人打ち）から選べます。</p>
+            <p><strong>ドラ表示</strong> — 画面左上のヘッダーにドラ表示牌が表示されます。ドラ牌を手牌に持つとボーナス翻がつきます。</p>
+            <p><strong>流局</strong> — 山が尽きると流局となります。テンパイしているプレイヤーはノーテンのプレイヤーから3000点を受け取ります。</p>
+        </div>
+
+        <div class="tutorial-nav">
+            <button class="btn btn-ghost" id="btn-prev" disabled>◀ 前へ</button>
+            <a href="index.html" class="btn btn-ghost" id="btn-home" style="display:none;">🏠 ロビーに戻る</a>
+            <button class="btn btn-primary" id="btn-next">次へ ▶</button>
+            <a href="yaku.html" class="btn btn-primary" id="btn-yaku" style="display:none;">📖 役一覧を見る</a>
+        </div>
+    </div>
+
+    <script src="js/game/TileRenderer.js"></script>
+    <script>
+        // 牌サンプルを生成
+        const renderTiles = (id, kinds) => {
+            const container = document.getElementById(id);
+            if (!container) return;
+            kinds.forEach(kind => {
+                const el = TileRenderer.createFaceTile(kind);
+                container.appendChild(el);
+            });
+        };
+
+        renderTiles('tut-man', ['MAN_1', 'MAN_2', 'MAN_3', 'MAN_4', 'MAN_5', 'MAN_6', 'MAN_7', 'MAN_8', 'MAN_9']);
+        renderTiles('tut-pin', ['PIN_1', 'PIN_2', 'PIN_3', 'PIN_4', 'PIN_5', 'PIN_6', 'PIN_7', 'PIN_8', 'PIN_9']);
+        renderTiles('tut-sou', ['SOU_1', 'SOU_2', 'SOU_3', 'SOU_4', 'SOU_5', 'SOU_6', 'SOU_7', 'SOU_8', 'SOU_9']);
+        renderTiles('tut-jihai', ['TON', 'NAN', 'SHA', 'PEI', 'HAKU', 'HATSU', 'CHUN']);
+
+        renderTiles('tut-shuntsu', ['MAN_2', 'MAN_3', 'MAN_4']);
+        renderTiles('tut-koutsu', ['PIN_5', 'PIN_5', 'PIN_5']);
+        renderTiles('tut-jantou', ['HAKU', 'HAKU']);
+
+        // ページネーションロジック
+        let currentStep = 1;
+        const totalSteps = 8;
+
+        const updateView = () => {
+            // レッスン表示
+            document.querySelectorAll('.lesson').forEach((el, index) => {
+                el.style.display = (index + 1 === currentStep) ? 'block' : 'none';
+            });
+
+            // ドット更新
+            document.querySelectorAll('.progress-dot').forEach((el, index) => {
+                el.className = 'progress-dot';
+                if (index + 1 < currentStep) el.classList.add('completed');
+                if (index + 1 === currentStep) el.classList.add('current');
+            });
+
+            // ボタン制御
+            const btnPrev = document.getElementById('btn-prev');
+            const btnNext = document.getElementById('btn-next');
+            const btnHome = document.getElementById('btn-home');
+            const btnYaku = document.getElementById('btn-yaku');
+
+            btnPrev.disabled = (currentStep === 1);
+
+            if (currentStep === totalSteps) {
+                btnNext.style.display = 'none';
+                btnYaku.style.display = 'inline-block';
+                btnHome.style.display = 'inline-block';
+                btnPrev.style.display = 'inline-block';
+            } else {
+                btnNext.style.display = 'inline-block';
+                btnYaku.style.display = 'none';
+                btnHome.style.display = 'none';
+                btnPrev.style.display = 'inline-block';
+            }
+
+            window.scrollTo(0, 0);
+        };
+
+        document.getElementById('btn-next').addEventListener('click', () => {
+            if (currentStep < totalSteps) {
+                currentStep++;
+                updateView();
+            }
+        });
+
+        document.getElementById('btn-prev').addEventListener('click', () => {
+            if (currentStep > 1) {
+                currentStep--;
+                updateView();
+            }
+        });
+
+        // ドットクリックでも遷移可能に
+        document.querySelectorAll('.progress-dot').forEach(dot => {
+            dot.addEventListener('click', (e) => {
+                const step = parseInt(e.target.dataset.step);
+                currentStep = step;
+                updateView();
+            });
+        });
+    </script>
+</body>
+
+</html>

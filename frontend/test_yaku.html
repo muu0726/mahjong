@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Yaku Test Runner</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .pass { color: green; font-weight: bold; }
+        .fail { color: red; font-weight: bold; }
+        .test-case { margin-bottom: 5px; font-family: monospace;}
+    </style>
+</head>
+<body>
+    <h1>Yaku Test Runner</h1>
+    <div id="results"></div>
+
+    <!-- Required Scripts -->
+    <script src="js/game/AiGameEngine.js"></script>
+    <script>
+        const resultsDiv = document.getElementById('results');
+        let passCount = 0;
+        let failCount = 0;
+
+        function logResult(name, passed, msg) {
+            const div = document.createElement('div');
+            div.className = 'test-case';
+            if (passed) {
+                div.innerHTML = `<span class="pass">[PASS]</span> ${name}`;
+                passCount++;
+            } else {
+                div.innerHTML = `<span class="fail">[FAIL]</span> ${name}<br><small style="color:#666; margin-left: 50px;">${msg}</small>`;
+                failCount++;
+            }
+            resultsDiv.appendChild(div);
+        }
+
+        // Dummy engine instance to access methods
+        const engine = new AiGameEngine(4, 4, 'normal');
+
+        function createHand(kinds) {
+            return kinds.map(k => ({ kind: k, id: Math.random(), isRed: false }));
+        }
+
+        async function runTests() {
+            logResult('--- Pinfu Tests ---', true);
+            
+            // 1. Pinfu Valid (Menzen, 4 Shuntsu, non-yakuhai pair, ryanmen wait)
+            let hand = createHand(['MAN_2', 'MAN_3', 'MAN_4', 'PIN_4', 'PIN_5', 'PIN_6', 'SOU_7', 'SOU_8', 'SOU_9', 'PIN_2', 'PIN_3', 'PIN_2', 'PIN_2']); // wait 1/4 pin (here using 4)
+            let winTile = { kind: 'PIN_4', id: Math.random(), isRed: false };
+            let melds = [];
+            let yaku = engine._evaluateYaku([...hand, winTile], melds, winTile, false, '南', '東', [], {});
+            logResult('Valid Pinfu', yaku.some(y => y.name === '平和'), 'Expected Pinfu to exist. Got: ' + JSON.stringify(yaku));
+
+            // 2. Pinfu Invalid (Has Koutsu)
+            hand = createHand(['MAN_2', 'MAN_2', 'MAN_2', 'PIN_4', 'PIN_5', 'PIN_6', 'SOU_7', 'SOU_8', 'SOU_9', 'PIN_2', 'PIN_3', 'PIN_2', 'PIN_2']);
+            yaku = engine._evaluateYaku([...hand, winTile], melds, winTile, false, '南', '東', [], {});
+            logResult('Invalid Pinfu (Has Koutsu)', !yaku.some(y => y.name === '平和'), 'Expected Pinfu to NOT exist (has MAN 222). Got: ' + JSON.stringify(yaku));
+            
+            // 3. Pinfu Invalid (Yakuhai Pair)
+            hand = createHand(['MAN_2', 'MAN_3', 'MAN_4', 'PIN_4', 'PIN_5', 'PIN_6', 'SOU_7', 'SOU_8', 'SOU_9', 'PIN_2', 'PIN_3', 'TON', 'TON']);
+            winTile = { kind: 'PIN_4', id: Math.random(), isRed: false };
+            yaku = engine._evaluateYaku([...hand, winTile], melds, winTile, false, '南', '東', [], {}); // Round ton = yakuhai pair
+            logResult('Invalid Pinfu (Yakuhai Pair)', !yaku.some(y => y.name === '平和'), 'Expected Pinfu to NOT exist (has TON pair in TON round). Got: ' + JSON.stringify(yaku));
+
+            logResult('--- Chanta Tests ---', true);
+
+            // 1. Chanta Valid
+            hand = createHand(['MAN_1', 'MAN_2', 'MAN_3', 'PIN_7', 'PIN_8', 'PIN_9', 'SOU_1', 'SOU_2', 'SOU_3', 'SOU_9', 'SOU_9', 'TON', 'TON']);
+            winTile = { kind: 'TON', id: Math.random(), isRed: false };
+            yaku = engine._evaluateYaku([...hand, winTile], melds, winTile, false, '南', '東', [], {});
+            logResult('Valid Chanta', yaku.some(y => y.name === 'チャンタ'), 'Expected Chanta. Got: ' + JSON.stringify(yaku));
+
+            // 2. Chanta Invalid (Has inner shuntsu like 456)
+            hand = createHand(['MAN_1', 'MAN_2', 'MAN_3', 'PIN_4', 'PIN_5', 'PIN_6', 'SOU_1', 'SOU_2', 'SOU_3', 'SOU_9', 'SOU_9', 'TON', 'TON']);
+            yaku = engine._evaluateYaku([...hand, winTile], melds, winTile, false, '南', '東', [], {});
+            logResult('Invalid Chanta (inner shuntsu 456)', !yaku.some(y => y.name === 'チャンタ'), 'Expected NO Chanta. Got: ' + JSON.stringify(yaku));
+
+            // 3. Junchan Valid
+            hand = createHand(['MAN_1', 'MAN_2', 'MAN_3', 'PIN_7', 'PIN_8', 'PIN_9', 'SOU_1', 'SOU_2', 'SOU_3', 'SOU_7', 'SOU_8', 'SOU_9', 'SOU_9']);
+            winTile = { kind: 'SOU_9', id: Math.random(), isRed: false };
+            yaku = engine._evaluateYaku([...hand, winTile], melds, winTile, false, '南', '東', [], {});
+            logResult('Valid Junchan', yaku.some(y => y.name === '純チャン'), 'Expected Junchan. Got: ' + JSON.stringify(yaku));
+
+            logResult('--- Honroutou Tests ---', true);
+            hand = createHand(['MAN_1', 'MAN_1', 'MAN_1', 'PIN_9', 'PIN_9', 'PIN_9', 'SOU_1', 'SOU_1', 'SOU_1', 'TON', 'TON', 'TON', 'NAN']);
+            winTile = { kind: 'NAN', id: Math.random(), isRed: false };
+            yaku = engine._evaluateYaku([...hand, winTile], melds, winTile, false, '南', '東', [], {});
+            logResult('Valid Honroutou', yaku.some(y => y.name === '混老頭'), 'Expected Honroutou. Got: ' + JSON.stringify(yaku));
+
+            // Summary
+            const sumDiv = document.createElement('h3');
+            sumDiv.innerHTML = `Total: ${passCount + failCount}, Pass: <span class="pass">${passCount}</span>, Fail: <span class="fail">${failCount}</span>`;
+            resultsDiv.appendChild(sumDiv);
+        }
+
+        window.onload = runTests;
+    </script>
+</body>
+</html>

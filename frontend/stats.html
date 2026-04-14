@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>戦績・統計 - 麻雀オンライン</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .stats-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .stats-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .chart-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+            width: 100%;
+        }
+
+        .stat-card {
+            background: var(--bg-table-felt);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            color: var(--accent-gold);
+            font-weight: bold;
+            font-family: var(--font-mono);
+            margin-bottom: 8px;
+        }
+
+        .chart-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 400px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="stats-container">
+        <header class="stats-header">
+            <h1>📊 戦績・プレイスタイル分析</h1>
+            <p style="color:var(--text-secondary);">AI対戦で蓄積されたあなたの打ち筋データです。</p>
+        </header>
+
+        <section class="chart-section">
+            <h2 style="margin-bottom: 20px; color: var(--accent-gold);">レーダーチャート (プレイスタイル傾向)</h2>
+            <div class="chart-wrapper">
+                <canvas id="radarChart"></canvas>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-win-rate">0%</div>
+                    <div>和了率</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-deal-in-rate">0%</div>
+                    <div>放銃率</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-call-rate">0%</div>
+                    <div>副露率</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="stat-riichi-rate">0%</div>
+                    <div>立直率</div>
+                </div>
+            </div>
+        </section>
+
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="index.html" class="btn btn-ghost">🏠 ロビーに戻る</a>
+        </div>
+    </div>
+
+    <script src="js/game/ProfileManager.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const data = ProfileManager.load();
+            const stats = data.stats;
+
+            // 統計データの計算 (分母が0の場合は0%とする)
+            const winRate = stats.totalRounds > 0 ? (stats.wins / stats.totalRounds) : 0.25; // 初期値モック
+            const dealInRate = stats.totalRounds > 0 ? (stats.dealIns / stats.totalRounds) : 0.15;
+            const callRate = stats.totalRounds > 0 ? (stats.calls / stats.totalRounds) : 0.30;
+            const riichiRate = stats.totalRounds > 0 ? (stats.riichis / stats.totalRounds) : 0.20;
+
+            // UIへの反映 (サンプルとして実データが入っていない場合はモック値を表示)
+            document.getElementById('stat-win-rate').textContent = (winRate * 100).toFixed(1) + '%';
+            document.getElementById('stat-deal-in-rate').textContent = (dealInRate * 100).toFixed(1) + '%';
+            document.getElementById('stat-call-rate').textContent = (callRate * 100).toFixed(1) + '%';
+            document.getElementById('stat-riichi-rate').textContent = (riichiRate * 100).toFixed(1) + '%';
+
+            // レーダーチャートの描画
+            const ctx = document.getElementById('radarChart').getContext('2d');
+
+            Chart.defaults.color = '#94a3b8';
+            Chart.defaults.font.family = 'Inter, sans-serif';
+
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['和了率(攻撃)', '立直率(打点)', '副露率(速度)', '放銃回避(守備)'],
+                    datasets: [{
+                        label: 'あなたのプレイスタイル',
+                        data: [
+                            winRate * 100,
+                            riichiRate * 100,
+                            callRate * 100,
+                            (1 - dealInRate) * 100 // 放銃率は低いほど守備力が高いとする
+                        ],
+                        backgroundColor: 'rgba(255, 180, 36, 0.2)',
+                        borderColor: '#ffb424',
+                        pointBackgroundColor: '#ffb424',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#ffb424',
+                        borderWidth: 2,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(255, 255, 255, 0.1)' },
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            pointLabels: {
+                                font: { size: 14, weight: 'bold' },
+                                color: '#cbd5e1'
+                            },
+                            ticks: {
+                                display: false, // 数値は非表示にしてスッキリさせる
+                                min: 0,
+                                max: 100,
+                                stepSize: 20
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
